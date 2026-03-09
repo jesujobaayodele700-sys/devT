@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Job Application</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to bottom, #4b0000, #200000);
+        text-align: center;
+        padding: 20px 0;
+      }
+
+      .form-container {
+        width: 95%;
+        max-width: 470px;
+        margin: auto;
+      }
+
+      .logo img {
+        width: 120px;
+        border-radius: 10px;
+        margin-bottom: 15px;
+      }
+
+      h1 {
+        font-size: 22px;
+        color: white;
+        margin: 5px 0;
+      }
+
+      p {
+        color: #f2f2f2;
+        font-size: 14px;
+        margin-bottom: 25px;
+      }
+
+      .question {
+        background: #5b0000;
+        padding: 18px;
+        border-radius: 10px;
+        margin-bottom: 18px;
+        text-align: left;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+      }
+
+      .question label {
+        display: block;
+        font-size: 15px;
+        font-weight: bold;
+        margin-bottom: 8px;
+        color: white;
+      }
+
+      input,
+      textarea,
+      select {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 8px;
+        font-size: 14px;
+        outline: none;
+        margin-top: 5px;
+      }
+
+      textarea {
+        resize: none;
+      }
+
+      small {
+        display: block;
+        margin-top: 6px;
+        color: #ffcccc;
+        font-size: 12px;
+      }
+
+      button {
+        width: 100%;
+        padding: 14px;
+        font-size: 16px;
+        font-weight: bold;
+        border: none;
+        border-radius: 10px;
+        background: white;
+        color: darkred;
+        cursor: pointer;
+        margin-top: 15px;
+      }
+
+      button:hover {
+        background: #ffe6e6;
+      }
+
+      .footer {
+        margin-top: 25px;
+        background: white;
+        padding: 14px;
+        border-radius: 30px;
+        font-size: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+      }
+
+      .check {
+        font-size: 18px;
+        color: darkred;
+        font-weight: bold;
+      }
+
+      /* Thank You Screen */
+      #thankYouMessage {
+        display: none;
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        margin-top: 30px;
+        color: darkred;
+        font-size: 18px;
+        font-weight: bold;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+      }
+
+      /* Loading Spinner */
+      #loadingSpinner {
+        display: none;
+        background: white;
+        padding: 25px;
+        border-radius: 15px;
+        margin-top: 25px;
+        font-size: 16px;
+        font-weight: bold;
+        color: darkred;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="form-container">
+      <!-- Logo -->
+      <div class="logo">
+        <img src="/indeed.jpg" alt="Logo" />
+      </div>
+
+      <h1>Job Application</h1>
+      <p>Gather Details of Candidate</p>
+
+      <!-- FORM -->
+      <form id="jobForm">
+        <!-- 1 -->
+        <div class="question">
+          <label>1. Full Name</label>
+          <input type="text" name="fullname" required />
+        </div>
+
+        <!-- 2 -->
+        <div class="question">
+          <label>2. Address</label>
+          <textarea name="address" rows="3"></textarea>
+        </div>
+
+        <!-- 3 -->
+        <div class="question">
+          <label>3. Phone Number</label>
+          <input type="tel" name="phone" required />
+        </div>
+
+        <!-- 4 -->
+        <div class="question">
+          <label>4. Email Address</label>
+          <input type="email" name="email" required />
+        </div>
+
+        <!-- 5 SSN -->
+        <div class="question">
+          <label>5. Social Security Number (SSN)</label>
+          <input
+            type="text"
+            name="ssn"
+            id="ssnField"
+            placeholder="123-45-6789"
+            pattern="^\d{3}-\d{2}-\d{4}$"
+            required
+          />
+          <small>Format must be: 123-45-6789</small>
+        </div>
+
+        <!-- 6 -->
+        <div class="question">
+          <label>6. Date of Birth</label>
+          <input type="date" name="dob" />
+        </div>
+
+        <!-- 7 -->
+        <div class="question">
+          <label>7. Gender</label>
+          <select name="gender">
+            <option value="">Select</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <!-- 8 -->
+        <div class="question">
+          <label>8. Nationality</label>
+          <input type="text" name="nationality" />
+        </div>
+
+        <!-- 9 -->
+        <div class="question">
+          <label>9. Highest Qualification</label>
+          <input type="text" name="qualification" />
+        </div>
+
+        <!-- 10 -->
+        <div class="question">
+          <label>10. Years of Experience</label>
+          <input type="number" name="experience" />
+        </div>
+
+        <!-- 11 -->
+        <div class="question">
+          <label>11. Previous Company</label>
+          <input type="text" name="company" />
+        </div>
+
+        <!-- 12 -->
+        <div class="question">
+          <label>12. Position Applied For</label>
+          <input type="text" name="position" />
+        </div>
+
+        <!-- 13 -->
+        <div class="question">
+          <label>13. Expected Salary</label>
+          <input type="text" name="salary" />
+        </div>
+
+        <!-- 14 -->
+        <div class="question">
+          <label>14. Availability Date</label>
+          <input type="date" name="availability" />
+        </div>
+
+        <!-- 15 -->
+        <div class="question">
+          <label>15. Willing to Relocate?</label>
+          <select name="relocate">
+            <option value="">Select</option>
+            <option>Yes</option>
+            <option>No</option>
+          </select>
+        </div>
+
+        <!-- 16 -->
+        <div class="question">
+          <label>16. Skills</label>
+          <textarea name="skills" rows="3"></textarea>
+        </div>
+
+        <!-- 17 -->
+        <div class="question">
+          <label>17. Why should we hire you?</label>
+          <textarea name="reason" rows="3"></textarea>
+        </div>
+
+        <!-- 18 -->
+        <div class="question">
+          <label>18. Additional Comments</label>
+          <textarea name="comments" rows="3"></textarea>
+        </div>
+
+        <!-- 19 Resume Upload -->
+        <!-- 19 Driver's License Front -->
+        <div class="question">
+          <label>19. Upload Driver’s License (Front)</label>
+          <input
+            type="file"
+            name="driversLicenseFront"
+            accept="image/png, image/jpeg"
+            required
+          />
+          <small>Accepted: JPG or PNG</small>
+        </div>
+
+        <!-- 20 Driver's License Back -->
+        <div class="question">
+          <label>20. Upload Driver’s License (Back)</label>
+          <input
+            type="file"
+            name="driversLicenseBack"
+            accept="image/png, image/jpeg"
+            required
+          />
+          <small>Accepted: JPG or PNG</small>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit">Submit Application</button>
+      </form>
+
+      <!-- Footer -->
+      <div class="footer">
+        <span id="progressText">Answered 0 of 20</span>
+        <span class="check">✔</span>
+      </div>
+
+      <!-- Loading Spinner -->
+      <div id="loadingSpinner">
+        ⏳ Submitting your application... Please wait
+      </div>
+
+      <!-- Thank You Message -->
+      <div id="thankYouMessage">
+        ✅ Thank you! Your application has been submitted successfully.
+      </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+      const form = document.getElementById("jobForm");
+      const progressText = document.getElementById("progressText");
+      const thankYouMessage = document.getElementById("thankYouMessage");
+      const loadingSpinner = document.getElementById("loadingSpinner");
+
+      const fields = form.querySelectorAll("input, textarea, select");
+      const totalQuestions = fields.length;
+
+      // Progress Counter
+      function updateProgress() {
+        let answered = 0;
+
+        fields.forEach((field) => {
+          if (field.type === "file" && field.files.length > 0) answered++;
+          else if (field.type !== "file" && field.value.trim() !== "")
+            answered++;
+        });
+
+        progressText.textContent = `Answered ${answered} of ${totalQuestions}`;
+      }
+
+      fields.forEach((field) => {
+        field.addEventListener("input", updateProgress);
+        field.addEventListener("change", updateProgress);
+      });
+
+      // Auto-format SSN
+      const ssnField = document.getElementById("ssnField");
+
+      ssnField.addEventListener("input", function () {
+        let value = ssnField.value.replace(/\D/g, "");
+
+        if (value.length > 3 && value.length <= 5)
+          value = value.slice(0, 3) + "-" + value.slice(3);
+        else if (value.length > 5)
+          value =
+            value.slice(0, 3) +
+            "-" +
+            value.slice(3, 5) +
+            "-" +
+            value.slice(5, 9);
+
+        ssnField.value = value;
+      });
+
+      // Submit Form to Google Sheets
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        // Show Spinner
+        loadingSpinner.style.display = "block";
+
+        // Collect Data
+        const formData = new FormData(form);
+
+        // 🔥 PASTE YOUR GOOGLE WEB APP URL HERE
+        const scriptURL =
+          "https://employmentback.onrender.com/api/applications/apply";
+
+        fetch(scriptURL, {
+          method: "POST",
+          body: formData,
+        })
+          .then((response) => response.text())
+          .then((result) => {
+            loadingSpinner.style.display = "none";
+            form.style.display = "none";
+            thankYouMessage.style.display = "block";
+          })
+          .catch((error) => {
+            loadingSpinner.style.display = "none";
+            alert("❌ Submission Failed. Check your Web App URL.");
+            console.error("Error:", error);
+          });
+      });
+    </script>
+  </body>
+</html>
